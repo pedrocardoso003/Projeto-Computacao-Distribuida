@@ -1,0 +1,559 @@
+{
+	"info": {
+		"_postman_id": "b1a7c263-4238-40b3-bc5d-565b9a9f17a7",
+		"name": "Projeto restaurantes",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48302949",
+		"_collection_link": "https://pedrocardoso003-967031.postman.co/workspace/Pedro-Cardoso's-Workspace~af5cc56d-4333-47a3-8468-29cc512eeaa4/collection/48302949-b1a7c263-4238-40b3-bc5d-565b9a9f17a7?action=share&source=collection_link&creator=48302949"
+	},
+	"item": [
+		{
+			"name": "Restaurant-service",
+			"item": [
+				{
+					"name": "Create Restaurant",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Restaurante top2\",\n  \"city\": \"NYC\",\n  \"country\": \"USA\",\n  \"phone\": \"+351922345678\",\n  \"email\": \"mai2l@mail2.pt\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8082/api/v1/restaurants",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"v1",
+								"restaurants"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Menu Item",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Pizza Margherita\",\n  \"description\": \"Tomato, mozzarella, basil\",\n  \"price\": 12.50,\n  \"currency\": \"EUR\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8082/api/v1/restaurants/1cda613b-a04f-438e-8f89-82d9614fde87/menu-items",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"v1",
+								"restaurants",
+								"1cda613b-a04f-438e-8f89-82d9614fde87",
+								"menu-items"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Slot",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"date\": \"2025-11-10\",\n  \"startTime\": \"18:00\",\n  \"endTime\": \"20:00\",\n  \"capacity\": 20\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8082/api/v1/restaurants/1cda613b-a04f-438e-8f89-82d9614fde87/availability-slots",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"v1",
+								"restaurants",
+								"1cda613b-a04f-438e-8f89-82d9614fde87",
+								"availability-slots"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Restaurants",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/v1/restaurants",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"v1",
+								"restaurants"
+							],
+							"query": [
+								{
+									"key": "country",
+									"value": "Portugal",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Slots",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/v1/availability-slots/availability-slots",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"v1",
+								"availability-slots",
+								"availability-slots"
+							],
+							"query": [
+								{
+									"key": "country",
+									"value": "Portugal",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Slots by Restaurant",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/v1/restaurants/1cda613b-a04f-438e-8f89-82d9614fde87/availability-slots",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"v1",
+								"restaurants",
+								"1cda613b-a04f-438e-8f89-82d9614fde87",
+								"availability-slots"
+							],
+							"query": [
+								{
+									"key": "country",
+									"value": "Portugal",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Menu Items",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/v1/restaurants/menu-items",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"v1",
+								"restaurants",
+								"menu-items"
+							],
+							"query": [
+								{
+									"key": "country",
+									"value": "Portugal",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Restaurant",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/v1/restaurants/1cda613b-a04f-438e-8f89-82d9614fde87",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"v1",
+								"restaurants",
+								"1cda613b-a04f-438e-8f89-82d9614fde87"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Slot",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/v1/availability-slots/7640d854-f681-452c-a08a-00a1e26ca6c8",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"v1",
+								"availability-slots",
+								"7640d854-f681-452c-a08a-00a1e26ca6c8"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Restaurant",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/v1/restaurants/35c4c374-c241-41b8-8fac-f69e69083113",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"v1",
+								"restaurants",
+								"35c4c374-c241-41b8-8fac-f69e69083113"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Menu Item",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/v1/menu-items/4d2bb5c8-c9db-4871-bcc8-f939ad09a472",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"v1",
+								"menu-items",
+								"4d2bb5c8-c9db-4871-bcc8-f939ad09a472"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Slot",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/v1/availability-slots/7640d854-f681-452c-a08a-00a1e26ca6c8",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"v1",
+								"availability-slots",
+								"7640d854-f681-452c-a08a-00a1e26ca6c8"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Restaurant",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Restaurante Melhor Sabor\",\n  \"city\": \"Lisboa\",\n  \"country\": \"Portugal\",\n  \"phone\": \"+351912345678\",\n  \"email\": \"novoemail@melhorsabor.pt\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8082/api/v1/restaurants/35c4c374-c241-41b8-8fac-f69e69083113",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"v1",
+								"restaurants",
+								"35c4c374-c241-41b8-8fac-f69e69083113"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Menu Item",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Pizza Margheritaaa\",\n  \"description\": \"Four cheeses pizza\",\n  \"price\": 13.50,\n  \"currency\": \"EUR\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8082/api/v1/menu-items/7aa9d0b9-c703-4792-934d-4f0beaf8aae8",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"v1",
+								"menu-items",
+								"7aa9d0b9-c703-4792-934d-4f0beaf8aae8"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Menu items by Restaurant",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/v1/restaurants/1cda613b-a04f-438e-8f89-82d9614fde87/menu-items",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"v1",
+								"restaurants",
+								"1cda613b-a04f-438e-8f89-82d9614fde87",
+								"menu-items"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Reservation-service",
+			"item": [
+				{
+					"name": "Create Reservation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"restaurantId\": \"1cda613b-a04f-438e-8f89-82d9614fde87\",\n  \"availabilitySlotId\": \"beb73e47-b73f-4ea0-bbc6-b9d6589afb5b\",\n  \"customerName\": \"Pedro\",\n  \"customerEmail\": \"pedro@mail.com\",\n  \"partySize\": 2,\n  \"scheduledAt\": \"2026-01-10T19:30:00Z\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8083/api/v1/reservations",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"v1",
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Reservations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/v1/reservations",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"v1",
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Confirm Reservation",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/v1/reservations/b57b4dd7-aa1b-40dc-8120-033c13d5a382/confirm",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"v1",
+								"reservations",
+								"b57b4dd7-aa1b-40dc-8120-033c13d5a382",
+								"confirm"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Reservation",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/v1/reservations/b57b4dd7-aa1b-40dc-8120-033c13d5a382/confirm",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"v1",
+								"reservations",
+								"b57b4dd7-aa1b-40dc-8120-033c13d5a382",
+								"confirm"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
