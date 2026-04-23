@@ -4,6 +4,8 @@
 
 Este repositório contém um sistema de gestão de restaurantes e reservas baseado em uma arquitetura de microsserviços. O projeto foi desenvolvido como parte da unidade curricular de **Computação Distribuída**.
 
+**Nota:** Cada microsserviço possui o seu próprio repositório no GitHub, mas este repositório foi criado para facilitar a visualização do projeto.
+
 O sistema permite a gestão de informações de restaurantes, mesas e disponibilidades, além do ciclo de vida completo de reservas de clientes, integrando diversos serviços através de protocolos síncronos e assíncronos.
 
 ## Tecnologias Utilizadas
@@ -83,6 +85,8 @@ O sistema é composto pelos seguintes serviços:
 *Clique aqui para a [versão em Português](#projeto-de-computação-distribuída---gestão-de-restaurantes-e-reservas)*
 
 This repository contains a restaurant and reservation management system based on a microservices architecture. The project was developed as part of the **Distributed Computing** (Computação Distribuída) course.
+
+**Note:** Each microservice has its own repository on GitHub, but this repository was created to make it easier to view the project as a whole.
 
 The system manages restaurant information, tables, and availability, as well as the complete lifecycle of customer reservations, integrating various services through synchronous and asynchronous protocols.
 
